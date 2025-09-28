@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Dashboard</title>
+<style>
+  /* Fonts from Google Fonts (Inter and Poppins) */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Inter', Arial, sans-serif;
+    background: linear-gradient(135deg, #b9d7ea, #e3f2fd);
+    color: #1a1a1a;
+  }
+
+  header.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1976d2;
+    padding: 10px 20px;
+    color: white;
+  }
+
+  header .logo {
+    height: 36px;
+    width: 36px;
+    background-color: white;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+
+  header .topbar-left {
+    display: flex;
+    align-items: center;
+  }
+
+  header .brand {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+  }
+
+  header .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  header .student-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  button#logout-btn {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  button#logout-btn:hover {
+    background-color: white;
+    color: #1976d2;
+  }
+
+  .container {
+    display: flex;
+    max-width: 1100px;
+    margin: 25px auto;
+    gap: 20px;
+  }
+
+  aside.sidebar {
+    flex: 0 0 220px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 12px #90caf9;
+    padding: 15px 10px;
+  }
+
+  nav.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-item {
+    background: #e3f2fd;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #1976d2;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .nav-item.active, .nav-item:hover {
+    background-color: #1976d2;
+    color: white;
+  }
+
+  main.content {
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    padding: 20px 25px;
+    box-shadow: 0 0 12px #90caf9;
+  }
+
+  .grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .panel {
+    background: #e3f2fd;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: inset 0 0 8px #bbdefb;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .panel-title {
+    font-family: 'Poppins', sans-serif;
+    color: #1565c0;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .status {
+    font-size: 0.9rem;
+    color: #0d47a1;
+  }
+
+  .cards, .tasks, .quizzes, .tests {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+
+  .card.course-card, .task-item, .quiz-item, .test-item {
+    background: white;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(25, 118, 210, 0.25);
+    transition: transform 0.2s ease;
+  }
+
+  .card.course-card:hover, .task-item:hover, .quiz-item:hover, .test-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(25, 118, 210, 0.4);
+  }
+
+  .course-card-header, .task-main, .quiz-main, .test-main {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1565c0;
+  }
+
+  .progress-wrap {
+    position: relative;
+    height: 16px;
+    border-radius: 10px;
+    background-color: #bbdefb;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background-color: #1976d2;
+    width: 0;
+    transition: width 0.8s ease;
+  }
+
+  .progress-label {
+    position: absolute;
+    right: 8px;
+    top: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 16px;
+  }
+
+  .task-meta time {
+    font-size: 0.8rem;
+    color: #0d47a1;
+  }
+
+  .due-badge {
+    background-color: #ff7043;
+    color: white;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+  }
+
+  .quote-section {
+    margin-top: 35px;
+    padding: 15px 20px;
+    background: #dceefc;
+    border-left: 5px solid #1976d2;
+    font-style: italic;
+    font-weight: 600;
+    color: #0d47a1;
+    border-radius: 8px;
+  }
+
+  @media (max-width: 900px) {
+    .container {
+      flex-direction: column;
+      margin: 15px;
+    }
+    .grid-two {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="logo"></div>
+    <h1 class="brand">Student Dashboard</h1>
+  </div>
+  <div class="topbar-right">
+    <span class="student-name" id="student-name" aria-live="polite">John Doe</span>
+    <button id="logout-btn">Logout</button>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar">
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <button class="nav-item active" data-target="dashboard" aria-current="page">Dashboard</button>
+      <button class="nav-item" data-target="courses">Courses</button>
+      <button class="nav-item" data-target="quizzes">Quizzes</button>
+      <button class="nav-item" data-target="tasks">Tasks</button>
+      <button class="nav-item" data-target="tests">Tests</button>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <!-- Dashboard view -->
+    <section id="dashboard" class="grid-two">
+      <div class="panel">
+        <h2 class="panel-title">Overall Progress</h2>
+        <div class="progress-wrap" aria-label="Overall progress">
+          <div class="progress-fill" style="width: 65%;"></div>
+          <span class="progress-label">65%</span>
+        </div>
+      </div>
+      <div class="panel quote-section" aria-label="Motivational quote">
+        "Education is the most powerful weapon which you can use to change the world." – Nelson Mandela
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="panel" style="display:none;">
+      <h2 class="panel-title">Courses Enrolled</h2>
+      <ul class="cards">
+        <li class="card course-card">
+          <div class="course-card-header">
+            <span class="course-name">Introduction to Computer Science</span>
+            <span class="course-instructor">Prof. Smith</span>
+          </div>
+          <div class="progress-wrap" aria-label="Progress in Introduction to Computer Science">
+            <div class="progress-fill" style="width: 80%;"></div>
+            <span class="progress-label">80%</span>
+          </div>
+        </li>
+        <li class="card course-card">
+          <div class="course-card-header">
+            <span class="course-name">Data Structures and Algorithms</span>
+            <span class="course-instructor">Dr. Lee</span>
+          </div>
+          <div class="progress-wrap" aria-label="Progress in Data Structures and Algorithms">
+            <div class="progress-fill" style="width: 50%;"></div>
+            <span class="progress-label">50%</span>
+          </div>
+        </li>
+        <li class="card course-card">
+          <div class="course-card-header">
+            <span class="course-name">Basic Electronics</span>
+            <span class="course-instructor">Eng. Patel</span>
+          </div>
+          <div class="progress-wrap" aria-label="Progress in Basic Electronics">
+            <div class="progress-fill" style="width: 40%;"></div>
+            <span class="progress-label">40%</span>
+          </div>
+        </li>
+        <li class="card course-card">
+          <div class="course-card-header">
+            <span class="course-name">Mathematics for Engineers</span>
+            <span class="course-instructor">Dr. Kumar</span>
+          </div>
+          <div class="progress-wrap" aria-label="Progress in Mathematics for Engineers">
+            <div class="progress-fill" style="width: 70%;"></div>
+            <span class="progress-label">70%</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Quizzes Section -->
+    <section id="quizzes" class="panel" style="display:none;">
+      <h2 class="panel-title">Quizzes Completed</h2>
+      <ul class="quizzes">
+        <li class="quiz-item">
+          <div class="quiz-main">
+            <span>Quiz 1: Basics of Computers</span>
+            <span>Completed</span>
+          </div>
+        </li>
+        <li class="quiz-item">
+          <div class="quiz-main">
+            <span>Quiz 2: Arrays and Lists</span>
+            <span>Completed</span>
+          </div>
+        </li>
+        <li class="quiz-item">
+          <div class="quiz-main">
+            <span>Quiz 3: Circuit Fundamentals</span>
+            <span>Completed</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Tasks Section -->
+    <section id="tasks" class="panel" style="display:none;">
+      <h2 class="panel-title">Tasks Completed</h2>
+      <ul class="tasks">
+        <li class="task-item">
+          <div class="task-main">
+            <span>Assignment 1: Binary Numbers</span>
+            <span>Math 101</span>
+          </div>
+          <div class="task-meta">
+            <time datetime="2025-09-20">Due: Sep 20, 2025</time>
+            <span class="due-badge">Completed</span>
+          </div>
+        </li>
+        <li class="task-item">
+          <div class="task-main">
+            <span>Project: Simple Calculator</span>
+            <span>CS 101</span>
+          </div>
+          <div class="task-meta">
+            <time datetime="2025-09-25">Due: Sep 25, 2025</time>
+            <span class="due-badge">Completed</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Tests Section -->
+    <section id="tests" class="panel" style="display:none;">
+      <h2 class="panel-title">Tests Taken</h2>
+      <ul class="tests">
+        <li class="test-item">
+          <div class="test-main">
+            <span>Midterm Exam - Computer Science</span>
+            <span>Score: 85%</span>
+          </div>
+          <div class="task-meta">
+            <time datetime="2025-08-15">Date: Aug 15, 2025</time>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-main">
+            <span>Final Exam - Mathematics</span>
+            <span>Score: 90%</span>
+          </div>
+          <div class="task-meta">
+            <time datetime="2025-12-10">Date: Dec 10, 2025</time>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Navigation tabs logic
+  const navItems = document.querySelectorAll('.nav-item');
+  const sections = ['dashboard', 'courses', 'quizzes', 'tasks', 'tests'];
+
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      navItems.forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      const target = item.getAttribute('data-target');
+
+      sections.forEach(sectionId => {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.style.display = sectionId === target ? 'block' : 'none';
+        }
+      });
+    });
+  });
+
+  // Set initial progress bars width (animation)
+  document.querySelectorAll('.progress-fill').forEach(bar => {
+    const width = bar.style.width;
+    bar.style.width = '0';
+    setTimeout(() => {
+      bar.style.width = width;
+    }, 300);
+  });
+</script>
+</body>
+</html>

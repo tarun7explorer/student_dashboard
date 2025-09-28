@@ -1,0 +1,37 @@
+Student Dashboard
+
+A modern, responsive Student Dashboard with a beautiful UI.
+Built with HTML, CSS and JavaScript for the frontend and Flask for the backend.
+
+## Features
+- Login screen with dummy auth (student / 1234)
+- Dashboard with:
+  - Top navigation and optional sidebar
+  - Courses Enrolled (cards with animated progress bars)
+  - Upcoming Tasks (deadlines highlighted in red for overdue/soon)
+- Soft gradient theme, rounded cards, subtle animations
+- Mobile-responsive layout
+- Loading spinner and status indicators
+
+## Structure
+
+student_dashboard/
+├── frontend/
+│   ├── home.html
+│   ├── login_page.html
+│   ├── style.css
+│   └── script.js
+├── backend/
+│   ├── app.py
+│   └── data.json (sample data)
+└── README.md
+\`\`\`
+
+## Running Locally
+1. Start the Flask API (requires Python with Flask and flask_cors):
+   - Install: `pip install flask flask-cors`
+   - Run: `python app.py` from `student_dashboard/backend`
+2. Open `student_dashboard/frontend/login.html` in your browser (or serve the folder with any static server).
+3. Sign in with `student` / `1234`. The dashboard will fetch `/courses` and `/tasks` from `http://localhost:5000`.
+
+

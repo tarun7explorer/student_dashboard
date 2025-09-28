@@ -1,0 +1,28 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+}
+
+.login-container {
+    background: white;
+    padding: 20px;
+    margin: auto;
+    max-width: 300px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-container input, .login-container button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+}
+
+.error {
+    color: red;
+}
+
+/* Add this line for black title text */
+.title {margin:0 0 10px 0; font-size:2rem; font-weight:700; text-align:center; color:#000;}

@@ -1,0 +1,24 @@
+{
+  "courses": [
+    { "id": 1, "name": "Introduction to Computer Science", "instructor": "Dr. Lewis", "progress": 72 },
+    { "id": 2, "name": "Linear Algebra", "instructor": "Prof. Kim", "progress": 40 },
+    { "id": 3, "name": "Web Development Fundamentals", "instructor": "Ms. Patel", "progress": 88 },
+    { "id": 4, "name": "Data Structures", "instructor": "Dr. Gomez", "progress": 55 }
+  ],
+  "tasks": [
+    { "id": 101, "title": "Homework 2: Vectors", "course": "Linear Algebra", "dueDate": "2025-10-01T12:00:00.000Z" },
+    { "id": 102, "title": "Lab: Linked Lists", "course": "Data Structures", "dueDate": "2025-10-03T16:00:00.000Z" },
+    {
+      "id": 103,
+      "title": "Quiz: HTML & CSS",
+      "course": "Web Development Fundamentals",
+      "dueDate": "2025-09-27T09:00:00.000Z"
+    },
+    {
+      "id": 104,
+      "title": "Project Proposal",
+      "course": "Introduction to Computer Science",
+      "dueDate": "2025-10-07T23:59:00.000Z"
+    }
+  ]
+}
